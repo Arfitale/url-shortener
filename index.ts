@@ -1,5 +1,5 @@
 import { Elysia, redirect } from "elysia";
-import { shortenerRoutes } from "./routes/shortener";
+import { shortenerRoutes } from "./routes/shorten";
 import { db } from "./db/client";
 import { urls } from "./db/schema";
 import { eq } from "drizzle-orm";
