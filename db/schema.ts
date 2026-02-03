@@ -6,4 +6,5 @@ export const urls = pgTable("urls", {
   shortCode: text("short_code").notNull().unique(),
   clicks: integer().default(0).notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
+  expiresAt: timestamp("expires_at"),
 });

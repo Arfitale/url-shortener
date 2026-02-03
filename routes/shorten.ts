@@ -22,27 +22,35 @@ export const shortenerRoutes = new Elysia({ prefix: "/api" })
   .post(
     "shorten",
     async ({ body, set }) => {
-      const existing = await db
-        .select()
-        .from(urls)
-        .where(eq(urls.originalUrl, body.url))
-        .limit(1);
+      try {
+        const existing = await db
+          .select()
+          .from(urls)
+          .where(eq(urls.originalUrl, body.url))
+          .limit(1);
 
-      if (existing.length) {
-        return {
-          shortenUrl: `http://localhost:3000/${existing[0]?.shortCode}`,
-          reused: true,
-        };
+        if (existing.length) {
+          return {
+            shortenUrl: `http://localhost:3000/${existing[0]?.shortCode}`,
+            reused: true,
+          };
+        }
+      } catch (error) {
+        console.log(error);
+        return new Error("Something error on server");
       }
 
       const shortCode = generateShortCode();
+
       try {
         await db.insert(urls).values({
           originalUrl: body.url,
           shortCode,
+          expiresAt: body.expiresAt ?? null,
         });
       } catch (error) {
         console.log(error);
+        return new Error("Something error on server");
       }
 
       set.status = 201;
@@ -54,6 +62,7 @@ export const shortenerRoutes = new Elysia({ prefix: "/api" })
     {
       body: t.Object({
         url: t.String({ format: "uri" }),
+        expiresAt: t.Optional(t.Date()),
       }),
     },
   );

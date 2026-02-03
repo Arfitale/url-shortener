@@ -15,6 +15,13 @@
       "when": 1770028032031,
       "tag": "0001_slippery_black_widow",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1770082747279,
+      "tag": "0002_unknown_hobgoblin",
+      "breakpoints": true
     }
   ]
 }

@@ -17,8 +17,15 @@ const app = new Elysia()
       throw redirect("/");
     }
 
+    console.log(result.expiresAt && result.expiresAt < new Date());
+
+    if (result.expiresAt && result.expiresAt < new Date()) {
+      set.status = 410;
+      return "This link has expired";
+    }
+
     set.status = 303;
-    throw redirect(result?.originalUrl);
+    redirect(result?.originalUrl);
   })
   .listen(3000);
 
